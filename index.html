@@ -6,74 +6,106 @@
 <title>🏸 バドミントン ペア決め</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{font-family:-apple-system,sans-serif;background:linear-gradient(135deg,#1a1a2e,#0f3460);min-height:100vh;padding:16px;color:#fff;}
-h1{text-align:center;font-size:1.6rem;margin-bottom:4px;}
-.sub{text-align:center;font-size:0.8rem;color:#aac4e0;margin-bottom:20px;}
-.card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:20px;margin-bottom:16px;}
-.card h2{font-size:0.95rem;color:#7ec8e3;margin-bottom:14px;}
-.row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-.cnt-btn{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;font-size:1.4rem;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-#cnt-display{font-size:1.6rem;font-weight:700;min-width:40px;text-align:center;}
-.label{font-size:0.85rem;color:#aac4e0;}
+body{font-family:-apple-system,sans-serif;background:linear-gradient(160deg,#0d1b2a 0%,#1b2838 60%,#0a3d1f 100%);min-height:100vh;padding:16px;color:#fff;}
+
+h1{text-align:center;font-size:1.7rem;margin-bottom:4px;letter-spacing:1px;}
+.sub{text-align:center;font-size:0.8rem;color:#80cbc4;margin-bottom:18px;}
+
+.card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:18px;padding:20px;margin-bottom:14px;}
+.card h2{font-size:0.95rem;color:#80cbc4;margin-bottom:14px;letter-spacing:0.5px;}
+
+/* Buttons */
+.btn{display:block;width:100%;padding:14px;border-radius:13px;border:none;font-size:1rem;font-weight:700;cursor:pointer;touch-action:manipulation;margin-bottom:9px;letter-spacing:0.3px;transition:transform 0.1s;}
+.btn:active{transform:scale(0.97);}
+.btn-blue{background:linear-gradient(135deg,#29b6f6,#0277bd);color:#fff;}
+.btn-yellow{background:linear-gradient(135deg,#ffca28,#f57f17);color:#1a1a1a;}
+.btn-green{background:linear-gradient(135deg,#66bb6a,#2e7d32);color:#fff;}
+.btn-gray{background:rgba(255,255,255,0.1);color:#ccc;border:1px solid rgba(255,255,255,0.15);}
+
+/* Step dots */
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.18);transition:background 0.3s;}
+.dot.on{background:#80cbc4;}
+
+/* Count row */
+.count-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.cnt-btn{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.1);color:#fff;font-size:1.5rem;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;}
+#cnt-display{font-size:1.8rem;font-weight:700;min-width:44px;text-align:center;}
+
+/* Name grid */
 .name-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
 .name-row{display:flex;align-items:center;gap:6px;}
-.name-num{font-size:0.75rem;color:#7ec8e3;width:22px;text-align:right;flex-shrink:0;}
-.name-input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-size:0.95rem;outline:none;}
-.name-input::placeholder{color:rgba(255,255,255,0.35);}
-.btn{display:block;width:100%;padding:14px;border-radius:12px;border:none;font-size:1rem;font-weight:700;cursor:pointer;touch-action:manipulation;margin-bottom:10px;letter-spacing:0.3px;}
-.btn-blue{background:linear-gradient(135deg,#7ec8e3,#0e86d4);color:#fff;}
-.btn-yellow{background:linear-gradient(135deg,#f7971e,#ffd200);color:#1a1a2e;}
-.btn-green{background:linear-gradient(135deg,#56ab2f,#a8e063);color:#1a1a2e;}
-.btn-gray{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2);}
+.name-num{font-size:0.75rem;color:#80cbc4;width:22px;text-align:right;flex-shrink:0;}
+.name-input{flex:1;padding:10px 11px;border-radius:9px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#fff;font-size:0.95rem;outline:none;}
+.name-input::placeholder{color:rgba(255,255,255,0.3);}
+
+/* Pair cards */
 .pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
-.pair-card{background:rgba(126,200,227,0.12);border:1px solid rgba(126,200,227,0.3);border-radius:12px;padding:12px;}
-.pair-label{font-size:0.7rem;color:#7ec8e3;font-weight:700;margin-bottom:6px;letter-spacing:1px;}
-.pair-names{font-size:0.95rem;font-weight:700;}
-.pair-amp{color:#ffd200;font-size:0.8rem;margin:0 4px;}
-.free-box{background:rgba(247,151,30,0.12);border:1px solid rgba(247,151,30,0.3);border-radius:10px;padding:12px;font-size:0.85rem;color:#ffd200;margin-bottom:12px;}
-.match-round{font-size:0.75rem;color:#7ec8e3;font-weight:700;letter-spacing:1px;margin:12px 0 6px;}
-.match-row{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px;display:flex;align-items:center;gap:8px;margin-bottom:8px;}
-.match-num{font-size:0.7rem;color:#aac4e0;width:28px;text-align:center;flex-shrink:0;}
-.match-teams{flex:1;display:flex;align-items:center;gap:8px;}
-.team{background:rgba(126,200,227,0.1);border:1px solid rgba(126,200,227,0.25);border-radius:6px;padding:6px 8px;font-size:0.82rem;font-weight:600;flex:1;text-align:center;}
-.vs{font-size:0.75rem;font-weight:700;color:#ffd200;flex-shrink:0;}
-.rest{font-size:0.72rem;color:#aac4e0;text-align:right;margin-bottom:8px;}
-.note{background:rgba(247,151,30,0.12);border:1px solid rgba(247,151,30,0.3);border-radius:10px;padding:12px;font-size:0.82rem;color:#ffd200;margin-top:10px;}
+.pair-card{border-radius:14px;padding:13px;border:2px solid;}
+.pair-label{font-size:0.68rem;font-weight:700;margin-bottom:6px;letter-spacing:1.5px;}
+.pair-names{font-size:0.9rem;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.pair-amp{font-size:0.8rem;opacity:0.7;}
+
+.free-box{background:rgba(255,193,7,0.12);border:1px solid rgba(255,193,7,0.35);border-radius:11px;padding:12px;font-size:0.82rem;color:#ffd54f;margin-bottom:12px;}
+
+/* Shuffle animation */
+@keyframes cardPop{0%{transform:scale(0.85) rotate(-3deg);opacity:0;}100%{transform:scale(1) rotate(0);opacity:1;}}
+.pair-card.anim{animation:cardPop 0.35s ease both;}
+
+/* Match cards */
+.match-round-label{font-size:0.75rem;color:#80cbc4;font-weight:700;letter-spacing:1.5px;margin:14px 0 8px;text-align:center;}
+.match-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:14px;margin-bottom:12px;overflow:hidden;}
+.match-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.match-num-badge{font-size:0.72rem;color:#aaa;background:rgba(255,255,255,0.07);border-radius:6px;padding:3px 8px;}
+.match-vs-label{font-size:0.85rem;font-weight:700;color:#ffd54f;}
+
+/* Court SVG wrapper */
+.court-wrap{border-radius:12px;overflow:hidden;margin-bottom:10px;}
+
+/* Rest card */
+.rest-card{background:rgba(100,100,100,0.08);border:1px dashed rgba(255,255,255,0.12);border-radius:12px;padding:12px;text-align:center;margin-bottom:12px;}
+.rest-label{font-size:0.7rem;color:#777;margin-bottom:6px;letter-spacing:1px;}
+.rest-names{font-size:0.85rem;color:#666;font-weight:600;}
+
+.summary{background:rgba(128,203,196,0.1);border:1px solid rgba(128,203,196,0.25);border-radius:11px;padding:12px;font-size:0.82rem;color:#80cbc4;margin-top:10px;text-align:center;}
+
 .hidden{display:none!important;}
-.steps{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
-.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.2);}
-.dot.on{background:#7ec8e3;}
 </style>
 </head>
 <body>
-<h1>🏸 バドミントン ペア決め</h1>
-<p class="sub">リベシティ バドミントンオフ会</p>
-<div class="steps"><div class="dot on" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
 
-<!-- STEP1 -->
+<h1>🏸 ペア決め</h1>
+<p class="sub">リベシティ バドミントンオフ会</p>
+<div class="steps">
+  <div class="dot on" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+</div>
+
+<!-- STEP 1 -->
 <div class="card" id="s1">
   <h2>👥 STEP 1 ── 参加者を登録</h2>
-  <div class="row">
+  <div class="count-row">
     <button class="cnt-btn" onclick="chg(-1)">－</button>
     <span id="cnt-display">6</span>
     <button class="cnt-btn" onclick="chg(1)">＋</button>
-    <span class="label">人</span>
+    <span style="font-size:0.85rem;color:#aaa;">人</span>
   </div>
   <div class="name-grid" id="ng"></div>
   <button class="btn btn-blue" onclick="goPairs()">✨ ペアを自動生成する</button>
 </div>
 
-<!-- STEP2 -->
+<!-- STEP 2 -->
 <div class="card hidden" id="s2">
   <h2>🎯 STEP 2 ── ダブルスペア</h2>
   <button class="btn btn-yellow" onclick="reshuf()">🔀 シャッフルし直す</button>
   <div class="pair-grid" id="pg"></div>
   <div id="fp"></div>
-  <button class="btn btn-green" onclick="goMatches()">📋 試合スケジュールを作る</button>
+  <button class="btn btn-green" onclick="goMatches()">🏸 コートに配置して試合を組む</button>
   <button class="btn btn-gray" onclick="goStep(1)">← 戻る</button>
 </div>
 
-<!-- STEP3 -->
+<!-- STEP 3 -->
 <div class="card hidden" id="s3">
   <h2>📋 STEP 3 ── 試合スケジュール</h2>
   <div id="ml"></div>
@@ -87,14 +119,21 @@ var cnt = 6;
 var pairs = [];
 var free = null;
 
-function init() {
-  buildInputs();
-}
+var COLORS = [
+  {light:'#4fc3f7', dark:'#01579b', bg:'rgba(79,195,247,0.12)', border:'rgba(79,195,247,0.4)'},
+  {light:'#ef9a9a', dark:'#b71c1c', bg:'rgba(239,154,154,0.12)', border:'rgba(239,154,154,0.4)'},
+  {light:'#a5d6a7', dark:'#1b5e20', bg:'rgba(165,214,167,0.12)', border:'rgba(165,214,167,0.4)'},
+  {light:'#fff176', dark:'#f57f17', bg:'rgba(255,241,118,0.12)', border:'rgba(255,241,118,0.4)'},
+  {light:'#ce93d8', dark:'#6a1b9a', bg:'rgba(206,147,216,0.12)', border:'rgba(206,147,216,0.4)'},
+  {light:'#ffcc80', dark:'#bf360c', bg:'rgba(255,204,128,0.12)', border:'rgba(255,204,128,0.4)'},
+  {light:'#80cbc4', dark:'#004d40', bg:'rgba(128,203,196,0.12)', border:'rgba(128,203,196,0.4)'},
+  {light:'#f48fb1', dark:'#880e4f', bg:'rgba(244,143,177,0.12)', border:'rgba(244,143,177,0.4)'},
+];
+
+function init() { buildInputs(); }
 
 function chg(d) {
-  cnt = cnt + d;
-  if (cnt < 2) cnt = 2;
-  if (cnt > 30) cnt = 30;
+  cnt = Math.max(2, Math.min(30, cnt + d));
   document.getElementById('cnt-display').textContent = cnt;
   buildInputs();
 }
@@ -102,166 +141,249 @@ function chg(d) {
 function buildInputs() {
   var ng = document.getElementById('ng');
   var old = ng.querySelectorAll('input');
-  var prev = [];
-  for (var i = 0; i < old.length; i++) prev.push(old[i].value);
+  var prev = Array.from(old).map(function(i){ return i.value; });
   ng.innerHTML = '';
   for (var i = 0; i < cnt; i++) {
     var row = document.createElement('div');
     row.className = 'name-row';
-    var span = document.createElement('span');
-    span.className = 'name-num';
-    span.textContent = (i + 1) + '.';
-    var inp = document.createElement('input');
-    inp.className = 'name-input';
-    inp.type = 'text';
-    inp.placeholder = '名前 ' + (i + 1);
-    inp.value = prev[i] || '';
-    row.appendChild(span);
-    row.appendChild(inp);
+    row.innerHTML = '<span class="name-num">'+(i+1)+'.</span>'
+      + '<input class="name-input" type="text" placeholder="名前 '+(i+1)+'" value="'+(prev[i]||'')+'">';
     ng.appendChild(row);
   }
 }
 
 function getNames() {
-  var inputs = document.getElementById('ng').querySelectorAll('input');
-  var names = [];
-  for (var i = 0; i < inputs.length; i++) {
-    names.push(inputs[i].value.trim() || ('プレイヤー' + (i + 1)));
-  }
-  return names;
+  return Array.from(document.getElementById('ng').querySelectorAll('input')).map(function(inp, i){
+    return inp.value.trim() || ('P'+(i+1));
+  });
 }
 
 function shuffle(arr) {
   var a = arr.slice();
-  for (var i = a.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var t = a[i]; a[i] = a[j]; a[j] = t;
+  for (var i = a.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i]=a[j]; a[j]=t;
   }
   return a;
 }
 
 function makePairs(names) {
   var s = shuffle(names);
-  var ps = [];
-  var fr = null;
+  var ps = [], fr = null;
   if (s.length % 2 !== 0) fr = s.pop();
-  for (var i = 0; i < s.length; i += 2) ps.push([s[i], s[i+1]]);
-  return { pairs: ps, free: fr };
+  for (var i = 0; i < s.length; i+=2) ps.push([s[i], s[i+1]]);
+  return {pairs:ps, free:fr};
 }
 
 function renderPairs() {
   var pg = document.getElementById('pg');
   pg.innerHTML = '';
-  for (var i = 0; i < pairs.length; i++) {
+  pairs.forEach(function(pair, i) {
+    var c = COLORS[i % COLORS.length];
     var div = document.createElement('div');
-    div.className = 'pair-card';
-    div.innerHTML = '<div class="pair-label">PAIR ' + (i+1) + '</div>'
-      + '<div class="pair-names">' + pairs[i][0]
-      + '<span class="pair-amp"> &amp; </span>' + pairs[i][1] + '</div>';
+    div.className = 'pair-card anim';
+    div.style.cssText = 'background:'+c.bg+';border-color:'+c.border+';animation-delay:'+(i*0.06)+'s';
+    div.innerHTML = '<div class="pair-label" style="color:'+c.light+'">PAIR '+(i+1)+'</div>'
+      + '<div class="pair-names">'
+      + '<span>'+pair[0]+'</span>'
+      + '<span class="pair-amp" style="color:'+c.light+'">&</span>'
+      + '<span>'+pair[1]+'</span>'
+      + '</div>';
     pg.appendChild(div);
-  }
+  });
+
   var fp = document.getElementById('fp');
-  if (free) {
-    fp.innerHTML = '<div class="free-box">⚠️ <strong>' + free + '</strong> さんは人数が奇数のため交代要員です。各試合で交代して参加してください。</div>';
-  } else {
-    fp.innerHTML = '';
-  }
+  fp.innerHTML = free
+    ? '<div class="free-box">⚠️ <strong>'+free+'</strong> さんは交代要員（奇数のため）。試合ごとに交代で入ってください。</div>'
+    : '';
 }
 
 function goPairs() {
   var r = makePairs(getNames());
-  pairs = r.pairs;
-  free = r.free;
+  pairs = r.pairs; free = r.free;
   renderPairs();
   goStep(2);
 }
 
 function reshuf() {
   var names = [];
-  for (var i = 0; i < pairs.length; i++) { names.push(pairs[i][0]); names.push(pairs[i][1]); }
+  pairs.forEach(function(p){ names.push(p[0]); names.push(p[1]); });
   if (free) names.push(free);
   var r = makePairs(names);
-  pairs = r.pairs;
-  free = r.free;
+  pairs = r.pairs; free = r.free;
   renderPairs();
 }
 
+/* ---- Court SVG ---- */
+function abbr(name) {
+  if (name.length <= 4) return name;
+  return name.slice(0, 3) + '…';
+}
+
+function avatar(x, y, name, col) {
+  var r = 20;
+  var short = abbr(name);
+  var fs = short.length <= 2 ? 10 : short.length <= 3 ? 8 : 7;
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col.light+'" stroke="white" stroke-width="2.5"/>'
+    + '<text x="'+x+'" y="'+y+'" fill="'+col.dark+'" font-size="'+fs+'" font-weight="800" text-anchor="middle" dominant-baseline="central">'+short+'</text>'
+    + '<text x="'+x+'" y="'+(y+r+9)+'" fill="rgba(255,255,255,0.85)" font-size="7.5" text-anchor="middle">'+name+'</text>';
+}
+
+function courtSVG(pA, cA, pB, cB) {
+  var W = 280, H = 430;
+  var pad = 14;
+  var x1=pad, x2=W-pad, y1=pad, y2=H-pad;
+  var cw=x2-x1, ch=y2-y1;
+  var netY = (y1+y2)/2;
+  var midX = (x1+x2)/2;
+  var alley = cw*0.1;
+  var ix1=x1+alley, ix2=x2-alley;
+  var sslT = y1+ch*0.24;
+  var sslB = y2-ch*0.24;
+  var lslT = y1+ch*0.07;
+  var lslB = y2-ch*0.07;
+  var lc = 'rgba(255,255,255,0.85)';
+  var lw = 1.5;
+
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">';
+
+  /* background */
+  s += '<rect width="'+W+'" height="'+H+'" rx="12" fill="#1a2e1a"/>';
+  /* court surface */
+  s += '<rect x="'+x1+'" y="'+y1+'" width="'+cw+'" height="'+ch+'" fill="#2e7d32"/>';
+  /* top half slightly darker */
+  s += '<rect x="'+x1+'" y="'+y1+'" width="'+cw+'" height="'+(ch/2)+'" fill="rgba(0,0,0,0.08)"/>';
+  /* outer lines */
+  s += '<rect x="'+x1+'" y="'+y1+'" width="'+cw+'" height="'+ch+'" fill="none" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  /* singles sidelines */
+  s += '<line x1="'+ix1+'" y1="'+y1+'" x2="'+ix1+'" y2="'+y2+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  s += '<line x1="'+ix2+'" y1="'+y1+'" x2="'+ix2+'" y2="'+y2+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  /* long service lines */
+  s += '<line x1="'+x1+'" y1="'+lslT+'" x2="'+x2+'" y2="'+lslT+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  s += '<line x1="'+x1+'" y1="'+lslB+'" x2="'+x2+'" y2="'+lslB+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  /* short service lines */
+  s += '<line x1="'+ix1+'" y1="'+sslT+'" x2="'+ix2+'" y2="'+sslT+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  s += '<line x1="'+ix1+'" y1="'+sslB+'" x2="'+ix2+'" y2="'+sslB+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  /* center lines */
+  s += '<line x1="'+midX+'" y1="'+sslT+'" x2="'+midX+'" y2="'+netY+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+  s += '<line x1="'+midX+'" y1="'+netY+'" x2="'+midX+'" y2="'+sslB+'" stroke="'+lc+'" stroke-width="'+lw+'"/>';
+
+  /* NET */
+  s += '<line x1="'+x1+'" y1="'+netY+'" x2="'+x2+'" y2="'+netY+'" stroke="white" stroke-width="5"/>';
+  /* net texture */
+  for (var nx=x1+8; nx<x2; nx+=8) {
+    s += '<line x1="'+nx+'" y1="'+(netY-4)+'" x2="'+nx+'" y2="'+(netY+4)+'" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>';
+  }
+  /* net posts */
+  s += '<circle cx="'+x1+'" cy="'+netY+'" r="4" fill="white"/>';
+  s += '<circle cx="'+x2+'" cy="'+netY+'" r="4" fill="white"/>';
+  /* NET label */
+  s += '<rect x="'+(midX-15)+'" y="'+(netY-8)+'" width="30" height="16" rx="4" fill="rgba(0,0,0,0.4)"/>';
+  s += '<text x="'+midX+'" y="'+netY+'" fill="white" font-size="7" text-anchor="middle" dominant-baseline="central" font-weight="700" letter-spacing="1">NET</text>';
+
+  /* Pair A label */
+  s += '<text x="'+midX+'" y="'+(y1+11)+'" fill="'+cA.light+'" font-size="8" text-anchor="middle" font-weight="700" letter-spacing="1">PAIR '+cA.num+'</text>';
+  /* Pair A avatars (top half) */
+  var ay = y1 + (netY-y1)*0.48;
+  s += avatar(W*0.3, ay, pA[0], cA);
+  s += avatar(W*0.7, ay, pA[1], cA);
+
+  /* Pair B label */
+  s += '<text x="'+midX+'" y="'+(y2-5)+'" fill="'+cB.light+'" font-size="8" text-anchor="middle" font-weight="700" letter-spacing="1">PAIR '+cB.num+'</text>';
+  /* Pair B avatars (bottom half) */
+  var by_ = netY + (y2-netY)*0.52;
+  s += avatar(W*0.3, by_, pB[0], cB);
+  s += avatar(W*0.7, by_, pB[1], cB);
+
+  s += '</svg>';
+  return s;
+}
+
+/* ---- Match schedule ---- */
 function buildRounds(n, ml) {
-  var rounds = [];
-  var used = [];
-  for (var i = 0; i < ml.length; i++) used.push(false);
-  var usedCount = 0;
+  var rounds = [], used = ml.map(function(){ return false; }), usedCount = 0;
   while (usedCount < ml.length) {
-    var round = [];
-    var inRound = [];
-    for (var i = 0; i < ml.length; i++) {
+    var round = [], inRound = [];
+    for (var i=0; i<ml.length; i++) {
       if (used[i]) continue;
-      var a = ml[i][0], b = ml[i][1];
-      if (inRound.indexOf(a) === -1 && inRound.indexOf(b) === -1) {
-        round.push([a, b]);
-        inRound.push(a);
-        inRound.push(b);
-        used[i] = true;
-        usedCount++;
+      var a=ml[i][0], b=ml[i][1];
+      if (inRound.indexOf(a)===-1 && inRound.indexOf(b)===-1) {
+        round.push([a,b]); inRound.push(a); inRound.push(b);
+        used[i]=true; usedCount++;
       }
     }
-    if (round.length > 0) rounds.push(round);
+    if (round.length) rounds.push(round);
   }
   return rounds;
 }
 
 function goMatches() {
   var ml2 = document.getElementById('ml');
-  var mn = document.getElementById('mn');
-  ml2.innerHTML = '';
-  mn.innerHTML = '';
+  var mn  = document.getElementById('mn');
+  ml2.innerHTML = ''; mn.innerHTML = '';
   var n = pairs.length;
-  if (n < 2) { ml2.innerHTML = '<p style="color:#aac4e0">ペアが2組以上必要です。</p>'; return; }
+  if (n < 2) { ml2.innerHTML = '<p style="color:#aaa">ペアが2組以上必要です。</p>'; return; }
+
   var matchList = [];
-  for (var i = 0; i < n; i++) for (var j = i+1; j < n; j++) matchList.push([i, j]);
+  for (var i=0; i<n; i++) for (var j=i+1; j<n; j++) matchList.push([i,j]);
   var rounds = buildRounds(n, matchList);
+
   var mNum = 1;
-  for (var ri = 0; ri < rounds.length; ri++) {
+  rounds.forEach(function(round, ri) {
     var rl = document.createElement('div');
-    rl.className = 'match-round';
+    rl.className = 'match-round-label';
     rl.textContent = '── ROUND ' + (ri+1) + ' ──';
     ml2.appendChild(rl);
-    var playing = [];
-    for (var k = 0; k < rounds[ri].length; k++) { playing.push(rounds[ri][k][0]); playing.push(rounds[ri][k][1]); }
+
+    var playing = round.reduce(function(acc,m){ acc.push(m[0]); acc.push(m[1]); return acc; }, []);
     var resting = [];
-    for (var i = 0; i < n; i++) { if (playing.indexOf(i) === -1) resting.push('PAIR '+(i+1)); }
-    for (var k = 0; k < rounds[ri].length; k++) {
-      var a = rounds[ri][k][0], b = rounds[ri][k][1];
-      var row = document.createElement('div');
-      row.className = 'match-row';
-      row.innerHTML = '<div class="match-num">第' + mNum + '試合</div>'
-        + '<div class="match-teams">'
-        + '<div class="team">' + pairs[a][0] + ' &amp; ' + pairs[a][1] + '</div>'
-        + '<div class="vs">VS</div>'
-        + '<div class="team">' + pairs[b][0] + ' &amp; ' + pairs[b][1] + '</div>'
-        + '</div>';
-      ml2.appendChild(row);
+    for (var i=0; i<n; i++) if (playing.indexOf(i)===-1) resting.push(i);
+
+    round.forEach(function(m) {
+      var ai = m[0], bi = m[1];
+      var cA = Object.assign({}, COLORS[ai % COLORS.length], {num: ai+1});
+      var cB = Object.assign({}, COLORS[bi % COLORS.length], {num: bi+1});
+
+      var card = document.createElement('div');
+      card.className = 'match-card';
+      card.innerHTML = '<div class="match-card-header">'
+        + '<span class="match-num-badge">第 '+mNum+' 試合</span>'
+        + '<span class="match-vs-label" style="color:'+cA.light+'">PAIR '+(ai+1)+'</span>'
+        + '<span style="font-size:0.9rem;color:#ffd54f;font-weight:700;">VS</span>'
+        + '<span class="match-vs-label" style="color:'+cB.light+'">PAIR '+(bi+1)+'</span>'
+        + '</div>'
+        + '<div class="court-wrap">'+courtSVG(pairs[ai], cA, pairs[bi], cB)+'</div>';
+      ml2.appendChild(card);
       mNum++;
+    });
+
+    if (resting.length) {
+      var rc = document.createElement('div');
+      rc.className = 'rest-card';
+      rc.innerHTML = '<div class="rest-label">💤 このラウンドの休憩</div>'
+        + '<div class="rest-names">'
+        + resting.map(function(i){
+            return '<span style="color:'+COLORS[i%COLORS.length].light+'">PAIR '+(i+1)+' ('+pairs[i][0]+' & '+pairs[i][1]+')</span>';
+          }).join('　')
+        + '</div>';
+      ml2.appendChild(rc);
     }
-    if (resting.length > 0) {
-      var rd = document.createElement('div');
-      rd.className = 'rest';
-      rd.textContent = '💤 休憩: ' + resting.join(' / ');
-      ml2.appendChild(rd);
-    }
-  }
-  mn.innerHTML = '<div class="note">📊 合計 <strong>' + matchList.length + '試合</strong>（全ペア総当たり）'
-    + (free ? '　⚠️ ' + free + ' さんは交代で参加' : '') + '</div>';
+  });
+
+  mn.innerHTML = '<div class="summary">📊 合計 <strong>'+matchList.length+'試合</strong>（全ペア総当たり）'
+    + (free ? '　⚠️ '+free+' さんは交代で参加' : '') + '</div>';
+
   goStep(3);
 }
 
 function goStep(n) {
-  document.getElementById('s1').className = n===1 ? 'card' : 'card hidden';
-  document.getElementById('s2').className = n===2 ? 'card' : 'card hidden';
-  document.getElementById('s3').className = n===3 ? 'card' : 'card hidden';
-  document.getElementById('d1').className = n===1 ? 'dot on' : 'dot';
-  document.getElementById('d2').className = n===2 ? 'dot on' : 'dot';
-  document.getElementById('d3').className = n===3 ? 'dot on' : 'dot';
+  ['s1','s2','s3'].forEach(function(id, i){
+    var el = document.getElementById(id);
+    el.className = (i+1===n) ? 'card' : 'card hidden';
+  });
+  ['d1','d2','d3'].forEach(function(id, i){
+    document.getElementById(id).className = (i+1===n) ? 'dot on' : 'dot';
+  });
   window.scrollTo(0,0);
 }
 

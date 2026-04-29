@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🏸 バドミントン ペア決め</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:-apple-system,sans-serif;background:linear-gradient(135deg,#1a1a2e,#0f3460);min-height:100vh;padding:16px;color:#fff;}
+h1{text-align:center;font-size:1.6rem;margin-bottom:4px;}
+.sub{text-align:center;font-size:0.8rem;color:#aac4e0;margin-bottom:20px;}
+.card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:20px;margin-bottom:16px;}
+.card h2{font-size:0.95rem;color:#7ec8e3;margin-bottom:14px;}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.cnt-btn{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;font-size:1.4rem;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+#cnt-display{font-size:1.6rem;font-weight:700;min-width:40px;text-align:center;}
+.label{font-size:0.85rem;color:#aac4e0;}
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.name-row{display:flex;align-items:center;gap:6px;}
+.name-num{font-size:0.75rem;color:#7ec8e3;width:22px;text-align:right;flex-shrink:0;}
+.name-input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-size:0.95rem;outline:none;}
+.name-input::placeholder{color:rgba(255,255,255,0.35);}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:none;font-size:1rem;font-weight:700;cursor:pointer;touch-action:manipulation;margin-bottom:10px;letter-spacing:0.3px;}
+.btn-blue{background:linear-gradient(135deg,#7ec8e3,#0e86d4);color:#fff;}
+.btn-yellow{background:linear-gradient(135deg,#f7971e,#ffd200);color:#1a1a2e;}
+.btn-green{background:linear-gradient(135deg,#56ab2f,#a8e063);color:#1a1a2e;}
+.btn-gray{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2);}
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.pair-card{background:rgba(126,200,227,0.12);border:1px solid rgba(126,200,227,0.3);border-radius:12px;padding:12px;}
+.pair-label{font-size:0.7rem;color:#7ec8e3;font-weight:700;margin-bottom:6px;letter-spacing:1px;}
+.pair-names{font-size:0.95rem;font-weight:700;}
+.pair-amp{color:#ffd200;font-size:0.8rem;margin:0 4px;}
+.free-box{background:rgba(247,151,30,0.12);border:1px solid rgba(247,151,30,0.3);border-radius:10px;padding:12px;font-size:0.85rem;color:#ffd200;margin-bottom:12px;}
+.match-round{font-size:0.75rem;color:#7ec8e3;font-weight:700;letter-spacing:1px;margin:12px 0 6px;}
+.match-row{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px;display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.match-num{font-size:0.7rem;color:#aac4e0;width:28px;text-align:center;flex-shrink:0;}
+.match-teams{flex:1;display:flex;align-items:center;gap:8px;}
+.team{background:rgba(126,200,227,0.1);border:1px solid rgba(126,200,227,0.25);border-radius:6px;padding:6px 8px;font-size:0.82rem;font-weight:600;flex:1;text-align:center;}
+.vs{font-size:0.75rem;font-weight:700;color:#ffd200;flex-shrink:0;}
+.rest{font-size:0.72rem;color:#aac4e0;text-align:right;margin-bottom:8px;}
+.note{background:rgba(247,151,30,0.12);border:1px solid rgba(247,151,30,0.3);border-radius:10px;padding:12px;font-size:0.82rem;color:#ffd200;margin-top:10px;}
+.hidden{display:none!important;}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.2);}
+.dot.on{background:#7ec8e3;}
+</style>
+</head>
+<body>
+<h1>🏸 バドミントン ペア決め</h1>
+<p class="sub">リベシティ バドミントンオフ会</p>
+<div class="steps"><div class="dot on" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
+
+<!-- STEP1 -->
+<div class="card" id="s1">
+  <h2>👥 STEP 1 ── 参加者を登録</h2>
+  <div class="row">
+    <button class="cnt-btn" onclick="chg(-1)">－</button>
+    <span id="cnt-display">6</span>
+    <button class="cnt-btn" onclick="chg(1)">＋</button>
+    <span class="label">人</span>
+  </div>
+  <div class="name-grid" id="ng"></div>
+  <button class="btn btn-blue" onclick="goPairs()">✨ ペアを自動生成する</button>
+</div>
+
+<!-- STEP2 -->
+<div class="card hidden" id="s2">
+  <h2>🎯 STEP 2 ── ダブルスペア</h2>
+  <button class="btn btn-yellow" onclick="reshuf()">🔀 シャッフルし直す</button>
+  <div class="pair-grid" id="pg"></div>
+  <div id="fp"></div>
+  <button class="btn btn-green" onclick="goMatches()">📋 試合スケジュールを作る</button>
+  <button class="btn btn-gray" onclick="goStep(1)">← 戻る</button>
+</div>
+
+<!-- STEP3 -->
+<div class="card hidden" id="s3">
+  <h2>📋 STEP 3 ── 試合スケジュール</h2>
+  <div id="ml"></div>
+  <div id="mn"></div>
+  <button class="btn btn-blue" onclick="goStep(1)" style="margin-top:14px;">🔝 最初からやり直す</button>
+  <button class="btn btn-gray" onclick="goStep(2)">← ペアを変える</button>
+</div>
+
+<script>
+var cnt = 6;
+var pairs = [];
+var free = null;
+
+function init() {
+  buildInputs();
+}
+
+function chg(d) {
+  cnt = cnt + d;
+  if (cnt < 2) cnt = 2;
+  if (cnt > 30) cnt = 30;
+  document.getElementById('cnt-display').textContent = cnt;
+  buildInputs();
+}
+
+function buildInputs() {
+  var ng = document.getElementById('ng');
+  var old = ng.querySelectorAll('input');
+  var prev = [];
+  for (var i = 0; i < old.length; i++) prev.push(old[i].value);
+  ng.innerHTML = '';
+  for (var i = 0; i < cnt; i++) {
+    var row = document.createElement('div');
+    row.className = 'name-row';
+    var span = document.createElement('span');
+    span.className = 'name-num';
+    span.textContent = (i + 1) + '.';
+    var inp = document.createElement('input');
+    inp.className = 'name-input';
+    inp.type = 'text';
+    inp.placeholder = '名前 ' + (i + 1);
+    inp.value = prev[i] || '';
+    row.appendChild(span);
+    row.appendChild(inp);
+    ng.appendChild(row);
+  }
+}
+
+function getNames() {
+  var inputs = document.getElementById('ng').querySelectorAll('input');
+  var names = [];
+  for (var i = 0; i < inputs.length; i++) {
+    names.push(inputs[i].value.trim() || ('プレイヤー' + (i + 1)));
+  }
+  return names;
+}
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function makePairs(names) {
+  var s = shuffle(names);
+  var ps = [];
+  var fr = null;
+  if (s.length % 2 !== 0) fr = s.pop();
+  for (var i = 0; i < s.length; i += 2) ps.push([s[i], s[i+1]]);
+  return { pairs: ps, free: fr };
+}
+
+function renderPairs() {
+  var pg = document.getElementById('pg');
+  pg.innerHTML = '';
+  for (var i = 0; i < pairs.length; i++) {
+    var div = document.createElement('div');
+    div.className = 'pair-card';
+    div.innerHTML = '<div class="pair-label">PAIR ' + (i+1) + '</div>'
+      + '<div class="pair-names">' + pairs[i][0]
+      + '<span class="pair-amp"> &amp; </span>' + pairs[i][1] + '</div>';
+    pg.appendChild(div);
+  }
+  var fp = document.getElementById('fp');
+  if (free) {
+    fp.innerHTML = '<div class="free-box">⚠️ <strong>' + free + '</strong> さんは人数が奇数のため交代要員です。各試合で交代して参加してください。</div>';
+  } else {
+    fp.innerHTML = '';
+  }
+}
+
+function goPairs() {
+  var r = makePairs(getNames());
+  pairs = r.pairs;
+  free = r.free;
+  renderPairs();
+  goStep(2);
+}
+
+function reshuf() {
+  var names = [];
+  for (var i = 0; i < pairs.length; i++) { names.push(pairs[i][0]); names.push(pairs[i][1]); }
+  if (free) names.push(free);
+  var r = makePairs(names);
+  pairs = r.pairs;
+  free = r.free;
+  renderPairs();
+}
+
+function buildRounds(n, ml) {
+  var rounds = [];
+  var used = [];
+  for (var i = 0; i < ml.length; i++) used.push(false);
+  var usedCount = 0;
+  while (usedCount < ml.length) {
+    var round = [];
+    var inRound = [];
+    for (var i = 0; i < ml.length; i++) {
+      if (used[i]) continue;
+      var a = ml[i][0], b = ml[i][1];
+      if (inRound.indexOf(a) === -1 && inRound.indexOf(b) === -1) {
+        round.push([a, b]);
+        inRound.push(a);
+        inRound.push(b);
+        used[i] = true;
+        usedCount++;
+      }
+    }
+    if (round.length > 0) rounds.push(round);
+  }
+  return rounds;
+}
+
+function goMatches() {
+  var ml2 = document.getElementById('ml');
+  var mn = document.getElementById('mn');
+  ml2.innerHTML = '';
+  mn.innerHTML = '';
+  var n = pairs.length;
+  if (n < 2) { ml2.innerHTML = '<p style="color:#aac4e0">ペアが2組以上必要です。</p>'; return; }
+  var matchList = [];
+  for (var i = 0; i < n; i++) for (var j = i+1; j < n; j++) matchList.push([i, j]);
+  var rounds = buildRounds(n, matchList);
+  var mNum = 1;
+  for (var ri = 0; ri < rounds.length; ri++) {
+    var rl = document.createElement('div');
+    rl.className = 'match-round';
+    rl.textContent = '── ROUND ' + (ri+1) + ' ──';
+    ml2.appendChild(rl);
+    var playing = [];
+    for (var k = 0; k < rounds[ri].length; k++) { playing.push(rounds[ri][k][0]); playing.push(rounds[ri][k][1]); }
+    var resting = [];
+    for (var i = 0; i < n; i++) { if (playing.indexOf(i) === -1) resting.push('PAIR '+(i+1)); }
+    for (var k = 0; k < rounds[ri].length; k++) {
+      var a = rounds[ri][k][0], b = rounds[ri][k][1];
+      var row = document.createElement('div');
+      row.className = 'match-row';
+      row.innerHTML = '<div class="match-num">第' + mNum + '試合</div>'
+        + '<div class="match-teams">'
+        + '<div class="team">' + pairs[a][0] + ' &amp; ' + pairs[a][1] + '</div>'
+        + '<div class="vs">VS</div>'
+        + '<div class="team">' + pairs[b][0] + ' &amp; ' + pairs[b][1] + '</div>'
+        + '</div>';
+      ml2.appendChild(row);
+      mNum++;
+    }
+    if (resting.length > 0) {
+      var rd = document.createElement('div');
+      rd.className = 'rest';
+      rd.textContent = '💤 休憩: ' + resting.join(' / ');
+      ml2.appendChild(rd);
+    }
+  }
+  mn.innerHTML = '<div class="note">📊 合計 <strong>' + matchList.length + '試合</strong>（全ペア総当たり）'
+    + (free ? '　⚠️ ' + free + ' さんは交代で参加' : '') + '</div>';
+  goStep(3);
+}
+
+function goStep(n) {
+  document.getElementById('s1').className = n===1 ? 'card' : 'card hidden';
+  document.getElementById('s2').className = n===2 ? 'card' : 'card hidden';
+  document.getElementById('s3').className = n===3 ? 'card' : 'card hidden';
+  document.getElementById('d1').className = n===1 ? 'dot on' : 'dot';
+  document.getElementById('d2').className = n===2 ? 'dot on' : 'dot';
+  document.getElementById('d3').className = n===3 ? 'dot on' : 'dot';
+  window.scrollTo(0,0);
+}
+
+init();
+</script>
+</body>
+</html>
